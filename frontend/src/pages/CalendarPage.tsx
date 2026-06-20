@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isToday, startOfWeek, endOfWeek } from 'date-fns';
 import { getDashboard } from '../api';
 import { useAuth } from '../context/AuthContext';
+import { useIsMobile } from '../hooks/useMediaQuery';
 import { ComplianceGauge } from '../components/ComplianceGauge';
 import { NutrientBar } from '../components/NutrientBar';
 import { MealLogModal } from '../components/MealLogModal';
@@ -10,6 +11,7 @@ import type { DashboardData } from '../types';
 
 export function CalendarPage() {
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const [viewDate, setViewDate] = useState(new Date());
   const [selected, setSelected] = useState<string>(format(new Date(), 'yyyy-MM-dd'));
   const [dayData, setDayData] = useState<DashboardData | null>(null);
@@ -59,9 +61,9 @@ export function CalendarPage() {
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto' }}>
-      <h1 style={{ margin: '0 0 1.5rem', fontSize: '1.6rem', fontWeight: 700 }}>Calendar</h1>
+      <h1 style={{ margin: '0 0 1.25rem', fontSize: isMobile ? '1.3rem' : '1.6rem', fontWeight: 700 }}>Calendar</h1>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: '1.25rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 360px', gap: '1rem' }}>
         {/* Calendar grid */}
         <div className="glass" style={{ padding: '1.5rem' }}>
           {/* Month nav */}

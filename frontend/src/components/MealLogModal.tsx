@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { analyzeMeal, logMeal } from '../api';
+import { useIsMobile } from '../hooks/useMediaQuery';
 import type { AnalysisResult } from '../types';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 type Tab = 'describe' | 'photo';
 
 export function MealLogModal({ date, onClose, onSaved }: Props) {
+  const isMobile = useIsMobile();
   const [tab, setTab] = useState<Tab>('describe');
   const [description, setDescription] = useState('');
   const [photoBase64, setPhotoBase64] = useState<string | null>(null);
@@ -100,10 +102,22 @@ export function MealLogModal({ date, onClose, onSaved }: Props) {
   return (
     <div style={{
       position: 'fixed', inset: 0, zIndex: 1000,
-      background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem',
+      background: isMobile ? 'rgba(15,23,42,0.98)' : 'rgba(0,0,0,0.7)',
+      backdropFilter: 'blur(4px)',
+      display: 'flex',
+      alignItems: isMobile ? 'flex-end' : 'center',
+      justifyContent: 'center',
+      padding: isMobile ? 0 : '1rem',
     }}>
-      <div className="glass" style={{ width: '100%', maxWidth: 560, maxHeight: '90vh', overflowY: 'auto', padding: '1.5rem' }}>
+      <div className="glass" style={{
+        width: '100%',
+        maxWidth: isMobile ? '100%' : 560,
+        maxHeight: isMobile ? '92vh' : '90vh',
+        overflowY: 'auto',
+        padding: '1.5rem',
+        borderRadius: isMobile ? '20px 20px 0 0' : 16,
+        paddingBottom: isMobile ? 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' : '1.5rem',
+      }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
           <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>Log a Meal</h2>
           <button className="btn-ghost" style={{ padding: '0.35rem 0.75rem' }} onClick={onClose}>✕</button>

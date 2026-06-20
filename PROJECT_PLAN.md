@@ -370,6 +370,28 @@ Content will be stored as structured TypeScript constants in `frontend/src/data/
 | 14 | Build Settings page | 3 |
 | 15 | Wire up GitHub Actions deploy workflow | 4 |
 | 16 | End-to-end testing and polish | — |
+| 17 | Mobile-responsive redesign | 6 |
+
+---
+
+## Phase 6: Mobile-Responsive Redesign
+
+**Goal:** Make the app fully usable on phone screens without a separate codebase. All changes are CSS/layout — no backend work needed.
+
+### Key changes
+- **Navigation**: Sidebar replaced with a bottom tab bar on mobile (≤768px)
+- **Layout**: All 2-column grids collapse to single column on mobile
+- **Modals**: Full-screen on mobile (MealLogModal, WeightModal)
+- **Calendar**: Stacked layout — calendar above, day detail below
+- **Learn page**: Topic list becomes a horizontal scrolling pill selector on mobile
+- **Touch targets**: All buttons ≥ 44px tall
+- **Typography**: Slightly reduced heading sizes on mobile
+- **Charts**: Full-width with reduced height on mobile
+
+### Implementation approach
+- `useMediaQuery` hook returns `isMobile` boolean at 768px breakpoint
+- Conditional inline styles driven by `isMobile` throughout components
+- Bottom nav uses `position: fixed; bottom: 0` with safe-area padding for iPhone notch
 
 ---
 

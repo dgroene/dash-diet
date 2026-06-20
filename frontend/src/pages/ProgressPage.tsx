@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { getMealsRange, getWeight } from '../api';
 import { useAuth } from '../context/AuthContext';
+import { useIsMobile } from '../hooks/useMediaQuery';
 import type { Meal, WeightEntry } from '../types';
 import { computeComplianceScore, DASH_STANDARD_TARGETS, DASH_STRICT_TARGETS } from '../utils/dash';
 
@@ -79,6 +80,8 @@ export function ProgressPage() {
     }).finally(() => setLoading(false));
   }, [range]);
 
+  const isMobile = useIsMobile();
+  const chartHeight = isMobile ? 180 : 220;
   const dayPoints = buildDayPoints(meals, user?.dashMode ?? 'standard');
   const weightPoints = weights.map(w => ({
     label: format(new Date(w.date + 'T00:00:00'), 'M/d'),
@@ -88,8 +91,8 @@ export function ProgressPage() {
 
   return (
     <div style={{ maxWidth: 900, margin: '0 auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-        <h1 style={{ margin: 0, fontSize: '1.6rem', fontWeight: 700 }}>Progress</h1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+        <h1 style={{ margin: 0, fontSize: isMobile ? '1.3rem' : '1.6rem', fontWeight: 700 }}>Progress</h1>
         <div style={{ display: 'flex', gap: 4, background: 'rgba(0,0,0,0.2)', borderRadius: 10, padding: 4 }}>
           {([7, 14, 30, 90] as Range[]).map(r => (
             <button key={r} onClick={() => setRange(r)} style={{
@@ -116,7 +119,7 @@ export function ProgressPage() {
             {weightPoints.length < 2 ? (
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', margin: 0 }}>Log weight on multiple days to see your trend.</p>
             ) : (
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={chartHeight}>
                 <LineChart data={weightPoints}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis dataKey="label" tick={{ fill: '#94a3b8', fontSize: 11 }} />
@@ -139,7 +142,7 @@ export function ProgressPage() {
             {!dayPoints.length ? (
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', margin: 0 }}>Log meals to see your compliance score trend.</p>
             ) : (
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={chartHeight}>
                 <BarChart data={dayPoints}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis dataKey="label" tick={{ fill: '#94a3b8', fontSize: 11 }} />
@@ -160,7 +163,7 @@ export function ProgressPage() {
             {!dayPoints.length ? (
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', margin: 0 }}>No data yet.</p>
             ) : (
-              <ResponsiveContainer width="100%" height={220}>
+              <ResponsiveContainer width="100%" height={chartHeight}>
                 <LineChart data={dayPoints}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis dataKey="label" tick={{ fill: '#94a3b8', fontSize: 11 }} />
@@ -182,7 +185,7 @@ export function ProgressPage() {
             {!dayPoints.length ? (
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', margin: 0 }}>No data yet.</p>
             ) : (
-              <ResponsiveContainer width="100%" height={260}>
+              <ResponsiveContainer width="100%" height={isMobile ? 200 : 260}>
                 <LineChart data={dayPoints}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                   <XAxis dataKey="label" tick={{ fill: '#94a3b8', fontSize: 11 }} />

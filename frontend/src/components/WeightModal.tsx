@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { logWeight } from '../api';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
 interface Props {
   date: string;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function WeightModal({ date, currentWeight, onClose, onSaved }: Props) {
+  const isMobile = useIsMobile();
   const [value, setValue] = useState(currentWeight?.toString() ?? '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -32,9 +34,16 @@ export function WeightModal({ date, currentWeight, onClose, onSaved }: Props) {
     <div style={{
       position: 'fixed', inset: 0, zIndex: 1000,
       background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      display: 'flex',
+      alignItems: isMobile ? 'flex-end' : 'center',
+      justifyContent: 'center',
     }}>
-      <div className="glass" style={{ width: 320, padding: '1.5rem' }}>
+      <div className="glass" style={{
+        width: isMobile ? '100%' : 320,
+        padding: '1.5rem',
+        borderRadius: isMobile ? '20px 20px 0 0' : 16,
+        paddingBottom: isMobile ? 'calc(1.5rem + env(safe-area-inset-bottom, 0px))' : '1.5rem',
+      }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
           <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>Log Weight</h2>
           <button className="btn-ghost" style={{ padding: '0.35rem 0.75rem' }} onClick={onClose}>✕</button>
