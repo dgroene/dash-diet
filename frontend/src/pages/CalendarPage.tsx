@@ -35,7 +35,7 @@ export function CalendarPage() {
         )
       );
       const map: Record<string, number> = {};
-      results.forEach(r => { if (r.status === 'fulfilled') map[r.value.date] = r.value.score; });
+      results.forEach(r => { if (r.status === 'fulfilled' && r.value.score !== null) map[r.value.date] = r.value.score as number; });
       setScores(prev => ({ ...prev, ...map }));
     };
     fetchScores();
@@ -151,7 +151,7 @@ export function CalendarPage() {
             ) : dayData ? (
               <>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
-                  <ComplianceGauge score={dayData.score} size={110} />
+                  <ComplianceGauge score={dayData.score ?? 0} size={110} />
                 </div>
                 {dayData.weight && (
                   <div style={{ textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
@@ -186,7 +186,7 @@ export function CalendarPage() {
         <MealLogModal date={selected} onClose={() => setShowMealModal(false)} onSaved={() => {
           getDashboard(selected, user?.dashMode ?? 'standard').then(r => {
             setDayData(r.data);
-            setScores(p => ({ ...p, [selected]: r.data.score }));
+            if (r.data.score !== null) setScores(p => ({ ...p, [selected]: r.data.score as number }));
           });
         }} />
       )}

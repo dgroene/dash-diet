@@ -51,10 +51,11 @@ export interface DashboardData {
   date: string;
   totals: NutrientTotals;
   targets: DashTargets;
-  score: number;
+  score: number | null;
   breakdown: Record<string, number>;
   meals: Meal[];
   weight: number | null;
+  hasData: boolean;
 }
 
 export interface WeightEntry {

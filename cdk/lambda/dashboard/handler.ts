@@ -51,7 +51,10 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
     );
 
     const targets = dashMode === 'strict' ? DASH_STRICT_TARGETS : DASH_STANDARD_TARGETS;
-    const { score, breakdown } = computeComplianceScore(totals, targets);
+    const hasData = meals.length > 0;
+    const { score, breakdown } = hasData
+      ? computeComplianceScore(totals, targets)
+      : { score: null, breakdown: {} };
 
     // Latest weight for the day
     const weightRes = await ddb.send(new QueryCommand({
@@ -62,7 +65,7 @@ export async function handler(event: APIGatewayProxyEvent): Promise<APIGatewayPr
     }));
     const weight = weightRes.Items?.[0]?.weightLbs ?? null;
 
-    return R.ok({ date, totals, targets, score, breakdown, meals, weight });
+    return R.ok({ date, totals, targets, score, breakdown, meals, weight, hasData });
   } catch (err) {
     console.error(err);
     return R.serverError();

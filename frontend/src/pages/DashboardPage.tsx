@@ -90,7 +90,13 @@ export function DashboardPage() {
           <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
             Today's DASH Score
           </h3>
-          <ComplianceGauge score={data?.score ?? 0} size={150} />
+          {data?.hasData
+            ? <ComplianceGauge score={data.score ?? 0} size={150} />
+            : <div style={{ height: 150, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
+                <span style={{ fontSize: '2rem', marginBottom: 8 }}>—</span>
+                Log meals to see your score
+              </div>
+          }
           {data?.weight && (
             <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
               Weight: <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{data.weight} lbs</span>
